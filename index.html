@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-01X9HD6QHX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-01X9HD6QHX');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Economia na lousa | jornalismo econômico com olhar crítico</title>
+    <meta name="description" content="Jornalismo econômico com olhar crítico: quem fala, quem fica de fora e quem paga a conta. Notícias, leitura da cobertura e pesquisa acadêmica, conferidas em fonte. Nova leva a cada três semanas, de Artur Araújo, Jornalismo, PUC-Campinas.">
+    <link rel="canonical" href="https://araujofamilia.github.io/economia-na-lousa/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Artur Araujo">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://araujofamilia.github.io/economia-na-lousa/">
+    <meta property="og:title" content="Economia na lousa | jornalismo econômico com olhar crítico">
+    <meta property="og:description" content="Jornalismo econômico com olhar crítico: quem fala, quem fica de fora e quem paga a conta. Notícias, leitura da cobertura e pesquisa acadêmica, conferidas em fonte. Nova leva a cada três semanas, de Artur Araújo, Jornalismo, PUC-Campinas.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Economia na lousa | jornalismo econômico com olhar crítico">
+    <meta name="twitter:description" content="Jornalismo econômico com olhar crítico: quem fala, quem fica de fora e quem paga a conta. Notícias, leitura da cobertura e pesquisa acadêmica, conferidas em fonte. Nova leva a cada três semanas, de Artur Araújo, Jornalismo, PUC-Campinas.">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #EEEEEE;
+            --card: #FFFFFF;
+            --ink: #12141C;
+            --muted: #5A6474;
+            --accent: #1F5F3F;
+            --accent-strong: #123D28;
+            --accent-soft: #E7F1EA;
+            --line: #D6D6D6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1px);
+            background-size: 22px 22px;
+            color: var(--ink);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 2.5rem;
+        }
+
+        .tagline {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 0.55em;
+            height: 1em;
+            background: var(--accent);
+            margin-left: 0.35em;
+            vertical-align: text-bottom;
+            animation: blink 1.1s steps(1) infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cursor { animation: none; }
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            line-height: 1.15;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            max-width: 660px;
+        }
+
+        .subtitle a, .intro a, footer a {
+            color: var(--accent-strong);
+            text-underline-offset: 2px;
+        }
+
+        .meta {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .changelog {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            background: var(--accent-soft);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 0.5rem 0.9rem;
+            font-size: 0.82rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .changelog-atual,
+        .changelog-anteriores,
+        .changelog-contador {
+            flex-basis: 100%;
+            line-height: 1.55;
+        }
+
+        .changelog-anteriores summary {
+            cursor: pointer;
+            color: var(--accent-strong);
+            font-weight: 600;
+        }
+
+        .changelog-anteriores p {
+            margin-top: 0.75rem;
+        }
+
+        .changelog-contador {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            color: var(--muted, #666);
+        }
+
+        .changelog-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-strong);
+            background: var(--card);
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .hit-counter-inline {
+            margin-left: 0.4rem;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .hit-counter-inline img {
+            vertical-align: middle;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+        }
+
+        .stat-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: var(--accent);
+            line-height: 1.2;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            max-width: 200px;
+        }
+
+        .intro {
+            margin-bottom: 1.5rem;
+            max-width: 720px;
+        }
+
+        .toolbar {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        #search-input {
+            width: 100%;
+            padding: 0.8rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: var(--bg);
+        }
+
+        #search-input::placeholder {
+            color: #9AA5B1;
+        }
+
+        #search-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(31, 95, 63, 0.15);
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+        }
+
+        .chip {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            color: var(--ink);
+            cursor: pointer;
+        }
+
+        .chip:hover {
+            border-color: var(--accent);
+        }
+
+        .chip[aria-pressed="true"] {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .chip:focus-visible, a:focus-visible, .back-to-top:focus-visible {
+            outline: 3px solid rgba(31, 95, 63, 0.4);
+            outline-offset: 2px;
+        }
+
+        .grupo {
+            margin-bottom: 3rem;
+        }
+
+        .grupo h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .grupo-desc {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .caso {
+            background: var(--card);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--accent);
+            border-radius: 8px;
+            scroll-margin-top: 1rem;
+        }
+
+        .caso:target {
+            box-shadow: 0 0 0 3px rgba(31, 95, 63, 0.28);
+        }
+
+        .caso h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.12rem;
+            font-weight: 600;
+            line-height: 1.35;
+            margin-bottom: 0.8rem;
+        }
+
+        .caso p {
+            margin-bottom: 0.8rem;
+        }
+
+        .case-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.6rem;
+        }
+
+        .case-meta a, .case-sources a, .caso p a {
+            color: var(--accent-strong);
+            text-underline-offset: 2px;
+        }
+
+        .case-meta a:hover, .case-sources a:hover, .caso p a:hover, .subtitle a:hover, .intro a:hover, footer a:hover {
+            color: var(--accent);
+        }
+
+        .caso .case-sources {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 0;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            color: var(--muted);
+        }
+
+        .fecho {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--line);
+            font-size: 0.9rem;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--accent);
+            color: #FFFFFF;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .back-to-top:hover {
+            opacity: 0.85;
+        }
+
+        .back-to-top.show {
+            display: flex;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+            }
+        }
+        .leia-tambem, .autor { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .leia-tambem { border-left: 3px solid var(--accent); }
+        .leia-tambem .rotulo, .autor .rotulo { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-strong); margin-bottom: 0.5rem; }
+        .leia-tambem h3, .autor h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 0.6rem; }
+        .leia-tambem p, .autor p { margin-bottom: 0.8rem; }
+        .leia-tambem p:last-child, .autor p:last-child { margin-bottom: 0; }
+        .leia-tambem a, .autor a, .meta a { color: var(--accent-strong); text-underline-offset: 2px; }
+        .leia-tambem a:hover, .autor a:hover, .meta a:hover { color: var(--accent); }
+
+    
+        .ver-imagem { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin:0.6rem 0 1rem; font-size:0.85rem; }
+        .ver-imagem span { font-family:'JetBrains Mono', monospace; font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); }
+        .ver-imagem a { display:inline-block; background:var(--accent-soft); color:var(--accent-strong); border:1px solid var(--accent); border-radius:999px; padding:0.25rem 0.8rem; text-decoration:none; font-weight:500; }
+        .ver-imagem a:hover { background:var(--accent); color:#fff; }
+        .fotos { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:0.8rem; margin:0.8rem 0 1.2rem; }
+        .fotos figure, figure.diagrama { margin:0; }
+        .fotos img { width:100%; height:220px; object-fit:cover; border-radius:6px; border:1px solid var(--line); display:block; background:var(--line); }
+        figure.diagrama { margin:1rem 0 1.2rem; }
+        .fotos figcaption, figure.diagrama figcaption { font-size:0.78rem; color:var(--muted); margin-top:0.35rem; line-height:1.4; }
+        .fotos figcaption a { color:var(--muted); }
+    
+        .manchete { background: var(--accent-soft); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; }
+        .manchete .rotulo, .leia-tambem .rotulo { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-strong); margin-bottom: 0.5rem; }
+        .manchete p { font-size: 1.05rem; }
+        .manchete a { color: var(--accent-strong); text-underline-offset: 2px; }
+        h3.subgrupo { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 600; margin: 2rem 0 1rem; }
+        .tabela-rolagem { overflow-x: auto; margin-bottom: 2rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th, td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+        th { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-strong); background: var(--accent-soft); }
+        tr:last-child td { border-bottom: none; }
+        td a { color: var(--accent-strong); text-underline-offset: 2px; }
+        .tipo { display:inline-block; font-family:'JetBrains Mono', monospace; font-size:0.66rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; padding:0.1rem 0.5rem; border-radius:4px; margin-right:0.4rem; }
+        .tipo-noticia { background:#1F5F3F; color:#fff; }
+        .tipo-teoria { background:#2B2118; color:#fff; }
+        .caso.teoria { border-left-color:#2B2118; }
+        .aviso-ia { font-size:0.85em; opacity:0.75; margin-top:0.5rem; }
+    
+        .tipo-acervo { background:#8A6418; color:#fff; }
+        .caso.acervo { border-left-color:#8A6418; }
+        .metodo { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; }
+        .metodo ol { margin: 0.6rem 0 0.8rem 1.4rem; }
+        .metodo li { margin-bottom: 0.45rem; }
+        .metodo .rotulo { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-strong); margin-bottom: 0.5rem; }
+        .metodo h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 600; margin-bottom: 0.6rem; }
+        .metodo a { color: var(--accent-strong); text-underline-offset: 2px; }
+        .base-lista { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:0.8rem; margin-bottom:2rem; }
+        .base-item { background: var(--card); border:1px solid var(--line); border-radius:8px; padding:1rem 1.1rem; font-size:0.92rem; }
+        .base-item strong { display:block; font-family:'Space Grotesk', sans-serif; font-size:1rem; margin-bottom:0.3rem; }
+        .base-item em { color: var(--muted); font-style: normal; font-size: 0.82rem; display:block; margin-top:0.4rem; }
+        ul.videos { margin: 0.4rem 0 0.8rem 1.3rem; }
+        ul.videos li { margin-bottom: 0.3rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="tagline">Jornalismo econômico · pesquisa a cada três semanas<span class="cursor" aria-hidden="true"></span></div>
+            <h1>Economia na lousa</h1>
+            <p class="subtitle">Quem fala, quem fica de fora e quem paga a conta: o noticiário econômico lido com olhar crítico. A cada três semanas, uma nova leva que junta as notícias do período, a leitura de como os jornais as contaram e a pesquisa acadêmica que ajuda a entender as escolhas da cobertura, tudo conferido em fonte.</p>
+            <div class="meta"><strong><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/professorarturaraujo/">Artur Araújo</a></strong> · Jornalismo, PUC-Campinas · <a target="_blank" rel="noopener noreferrer" href="https://professorarturaraujo.com">professorarturaraujo.com</a><br>Primeira leva em 20 de dezembro de 2026</div>
+            <div class="changelog">
+                <span class="changelog-label">O que mudou</span>
+                <div class="changelog-atual">20 de dezembro de 2026: página criada, com o roteiro de leitura crítica, as leituras de base da disciplina, a primeira leva de doze achados (seis notícias, cinco leituras e um caso do acervo da disciplina), vídeos para ver em aula e os textos do blog ligados ao tema.</div>
+                <div class="changelog-contador">
+                    <span class="hit-counter-inline">
+                    <img src="https://hits.sh/araujofamilia.github.io/economia-na-lousa.svg?style=flat-square&amp;label=leituras&amp;color=2b2118&amp;labelColor=1f5f3f" alt="Número de leituras desta página" width="70" height="20" loading="lazy">
+                    </span>
+                </div>
+            </div>
+            <div class="hero-stats"><div class="stat"><div class="stat-number" id="stat-rodadas">...</div><div class="stat-label">Levas</div></div><div class="stat"><div class="stat-number" id="stat-noticias">...</div><div class="stat-label">Notícias conferidas</div></div><div class="stat"><div class="stat-number" id="stat-teoria">...</div><div class="stat-label">Leituras teóricas</div></div><div class="stat"><div class="stat-number" id="stat-acervo">...</div><div class="stat-label">Casos do acervo</div></div></div>
+        </header>
+
+        <main>
+            <p class="intro">O jornalismo econômico costuma falar como se houvesse uma só economia e um só leitor: o investidor. Esta página parte de outra pergunta, a mesma das aulas de jornalismo econômico na PUC-Campinas: o que a notícia diz para quem paga boleto, recebe salário e não tem ações? Cada achado vem marcado como <span class="tipo tipo-noticia">Notícia</span>, <span class="tipo tipo-teoria">Teoria</span> ou <span class="tipo tipo-acervo">Acervo</span> (casos guardados na hemeroteca da disciplina) e traz o que é, por que importa e onde ler. O fato ganha conceito, e o conceito ganha um caso de agora.</p>
+
+            <section class="metodo" id="como-ler">
+                <div class="rotulo">Roteiro de leitura</div>
+                <h2>Seis perguntas para ler uma notícia de economia</h2>
+                <ol>
+                    <li><strong>Quem fala?</strong> Conte as fontes. Banco, consultoria, corretora e entidade patronal costumam aparecer como "especialistas"; sindicato, consumidor e trabalhador, quando aparecem, entram como personagem, não como quem explica.</li>
+                    <li><strong>Quem é "o mercado"?</strong> A palavra transforma um grupo de investidores com interesses próprios num sujeito abstrato, que "reage", "teme" e "aprova". Pergunte quem, exatamente, está reagindo (Jacobini).</li>
+                    <li><strong>Quem paga a conta?</strong> Juro, imposto, corte de gasto e reajuste sempre caem sobre alguém. Se o texto não diz sobre quem, falta a informação principal.</li>
+                    <li><strong>O número foi traduzido?</strong> Percentual, ponto-base e "provisionamento" precisam virar reais, meses de salário ou preço do tomate. Economês afasta o leitor que mais precisa entender (Caldas).</li>
+                    <li><strong>O que veio antes?</strong> A notícia de hoje costuma esquecer o que a mesma imprensa previu ontem. Contextualizar é lembrar o histórico, inclusive os erros de previsão.</li>
+                    <li><strong>Quem é dono de quem publica?</strong> Parte do noticiário econômico é feita por empresas que pertencem a bancos e corretoras. Saber quem é o dono ajuda a ler o enquadramento (Puliti).</li>
+                </ol>
+                <p>As três tarefas do repórter econômico, na síntese que usamos em aula: <strong>traduzir</strong> (sem economês), <strong>contextualizar</strong> (com história e comparação) e <strong>investigar</strong> (o interesse que o relatório bem escrito não declara).</p>
+            </section>
+
+            <section class="grupo" id="base">
+                <h2>Leituras de base</h2>
+                <p class="grupo-desc">Os livros e artigos que sustentam a disciplina. Os achados de cada leva voltam a eles.</p>
+                <div class="base-lista">
+                    <div class="base-item"><strong>Bernardo Kucinski</strong>Jornalismo econômico (Edusp). A economia como disputa política, não como ciência neutra, e o jornalista como quem precisa entender essa disputa para não repetir a versão de um dos lados.</div>
+                    <div class="base-item"><strong>Suely Caldas</strong>Jornalismo econômico (Contexto, 3. ed., 2010). O manual prático: apurar, traduzir o economês e lembrar que o leitor é o cidadão, não o especialista.</div>
+                    <div class="base-item"><strong>Sidnei Basile</strong>Elementos de jornalismo econômico (Elsevier, 2. ed., 2011). A ideia de que uma sociedade bem informada sobre economia decide melhor.</div>
+                    <div class="base-item"><strong>Maria Lucia de Paiva Jacobini</strong>O jornalismo econômico e a concepção de mercado (Brazilian Journalism Research). Como os cadernos de economia da Folha e do Estadão tratam "o mercado" como sujeito.</div>
+                    <div class="base-item"><strong>Paula Puliti</strong>O juro da notícia: jornalismo econômico pautado pelo capital financeiro (Insular, 2013). A financeirização do noticiário: o que ganhou e o que perdeu espaço.</div>
+                    <div class="base-item"><strong>Hérica Lene</strong>A crise da Gazeta Mercantil (dissertação, UFF, 2004). Tradição e ruptura no jornalismo econômico brasileiro, a partir do jornal que formou gerações.</div>
+                    <div class="base-item"><strong>José Venâncio de Resende</strong>Construtores do jornalismo econômico (Ícone, 2005). Da cotação do boi ao congelamento de preços: a história contada por quem fez.</div>
+                    <div class="base-item"><strong>Henrik Müller</strong>Challenging Economic Journalism (Palgrave Macmillan, 2023). A cobertura de economia e política num tempo de incerteza.<em>Em inglês.</em></div>
+                    <div class="base-item"><strong>Caio Túlio Costa e Victor Pickard</strong>Um modelo de negócio para o jornalismo digital (Costa) e Democracy without journalism? (Pickard, Oxford, 2020). O jornalismo também é negócio, e quando o mercado falha a democracia perde.</div>
+                </div>
+            </section>
+
+            <section class="grupo rodada" id="leva-2026-12-20">
+                <h2>20 de dezembro de 2026</h2>
+                <p class="grupo-desc">Primeira leva: a escala 5x2 entrou em vigor, o juro ficou parado com o PIB em queda, o ajuste fiscal passou no Senado e um banqueiro foi escolhido para a Fazenda. Em cada caso, a pergunta é a mesma: quem a cobertura ouviu, e quem ficou de fora.</p>
+
+                <div class="manchete">
+                    <div class="rotulo">Destaque da leva</div>
+                    <p>Em 16 de dezembro de 2026, o dia em que a jornada caiu de 44 para 42 horas, três grandes jornais deram a mesma decisão do Supremo com três manchetes diferentes, e nem o placar da votação bateu. Uma capa falou do fim da escala 6x1; outra, da produtividade que pode cair. <a href="#jornada-5x2">Leia o achado</a>.</p>
+                </div>
+
+                <h3 class="subgrupo">Os achados</h3>
+                <div class="tabela-rolagem">
+                <table>
+                    <thead><tr><th>Achado</th><th>Tipo</th><th>Quando</th></tr></thead>
+                    <tbody>
+                        <tr><td><a href="#jornada-5x2">Três capas para uma jornada</a></td><td>Notícia</td><td>16 de dezembro de 2026</td></tr>
+                        <tr><td><a href="#juros-pib">O PIB caiu, o juro ficou</a></td><td>Notícia</td><td>Dezembro de 2026</td></tr>
+                        <tr><td><a href="#ipca-tomate">A inflação do tomate</a></td><td>Notícia</td><td>11 de dezembro de 2026</td></tr>
+                        <tr><td><a href="#ajuste-fiscal">Quem paga o ajuste</a></td><td>Notícia</td><td>9 a 11 de dezembro de 2026</td></tr>
+                        <tr><td><a href="#trabuco">Um banqueiro na Fazenda</a></td><td>Notícia</td><td>26 de novembro de 2026</td></tr>
+                        <tr><td><a href="#master-um-ano">Master, um ano depois</a></td><td>Notícia</td><td>Novembro e dezembro de 2026</td></tr>
+                        <tr><td><a href="#dono-do-noticiario">Quem é dono do noticiário econômico</a></td><td>Teoria</td><td>Publicado em 2025</td></tr>
+                        <tr><td><a href="#pacote-sem-contraponto">O pacote fiscal sem contraponto</a></td><td>Teoria</td><td>Publicado em 2025</td></tr>
+                        <tr><td><a href="#ler-economia">Como ler notícia econômica</a></td><td>Teoria</td><td>Publicado em 2023</td></tr>
+                        <tr><td><a href="#uma-fonte-so">Uma fonte só, quase sempre oficial</a></td><td>Teoria</td><td>Publicados em 2024 e 2026</td></tr>
+                        <tr><td><a href="#jornalismo-negocio">O jornalismo também é negócio</a></td><td>Teoria</td><td>Publicado em 2026</td></tr>
+                        <tr><td><a href="#esforco">"Particularmente esforçado"</a></td><td>Acervo</td><td>Fevereiro e março de 2026</td></tr>
+                    </tbody>
+                </table>
+                </div>
+
+                <article class="caso achado noticia" id="jornada-5x2">
+                    <div class="case-meta"><span class="tipo tipo-noticia">Notícia</span> Trabalho · Brasil</div>
+                    <h3>Três capas para uma jornada</h3>
+                    <p><strong>O que é.</strong> A Emenda Constitucional 141, promulgada em 16 de outubro de 2026, acabou com a escala 6x1. A primeira etapa começou em 16 de dezembro de 2026: jornada máxima de 42 horas semanais, dois dias de descanso remunerado e nenhuma redução de salário; em 16 de dezembro de 2027, o teto cai para 40 horas. Na véspera, o Supremo Tribunal Federal negou o adiamento pedido por confederações empresariais (CNI e CNC). Na manhã seguinte, as capas foram estas. A Folha de S.Paulo escreveu que a escala 6x1 "está extinta no país" e contou o placar como 7 a 3. O Estado de S. Paulo deu que a 5x2 começava a valer "com aval do STF" e contou 8 a 2. O Valor Econômico também deu 8 a 2, mas pôs no subtítulo da manchete que a mudança "pode fazer produtividade cair 2,9%", segundo o FGV Ibre.</p>
+                    <p><strong>Por que importa.</strong> O placar diferente tem explicação: o ministro Edson Fachin manteve a data, mas propôs pagar como hora extra o que passasse de 8 horas por dia; um jornal contou o voto como divergência, os outros dois, não. É um bom exercício de leitura lateral: o mesmo fato, três números. O enquadramento também muda. No Valor, a primeira página trouxe o custo para as empresas e a perda de produtividade; os ganhos para quem trabalha não apareceram ali. A Folha abriu três páginas internas com vendedoras do comércio, que comemoram a segunda folga e reclamam dos dias mais longos, e com o dado do Ministério do Trabalho de que 53% dos 36.878 acordos e convenções coletivas do país já estavam adaptados. O Estadão contou o projeto-piloto da C&amp;A, que relatou 12,2% mais engajamento das equipes e 11,7% menos faltas, além de custos maiores. Pergunta para a sala: em cada jornal, quem explica a medida e quem só aparece para sentir os efeitos dela?</p>
+                    <p class="case-sources">Para ler: Folha de S.Paulo, 16/12/2026, capa e p. A14 a A17 · O Estado de S. Paulo, 16/12/2026, capa e caderno Economia &amp; Negócios · Valor Econômico, 16/12/2026, capa e páginas de Brasil (edições impressas) · <a target="_blank" rel="noopener noreferrer" href="https://istoe.com.br/escala-5x2-entra-em-vigor-16-dezembro-2026">IstoÉ, 16/12/2026, sobre o início da 5x2</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.correiodamanha.com.br/politica/2026/10/327556-congresso-promulga-fim-da-escala-6x1-com-presenca-de-lula-e-nova-jornada-comeca-em-dezembro.html">Correio da Manhã, 16/10/2026, sobre a promulgação</a>.</p>
+                </article>
+
+                <article class="caso achado noticia" id="juros-pib">
+                    <div class="case-meta"><span class="tipo tipo-noticia">Notícia</span> Juros e atividade · Brasil</div>
+                    <h3>O PIB caiu, o juro ficou</h3>
+                    <p><strong>O que é.</strong> Em 2 de dezembro de 2026, o IBGE informou que o PIB recuou 0,4% no terceiro trimestre de 2026 em relação ao segundo, a primeira queda nessa comparação desde o segundo trimestre de 2021; os serviços caíram 0,4%, puxados pelo comércio, e a taxa de investimento ficou em 16,8% do PIB, abaixo dos 17,1% do ano anterior. Uma semana depois, em 9 de dezembro, o Comitê de Política Monetária do Banco Central manteve a Selic em 13,75% ao ano, por unanimidade, pela segunda reunião seguida. O ano começou com a taxa em 15%.</p>
+                    <p><strong>Por que importa.</strong> A cobertura do Copom costuma ser escrita para quem aplica dinheiro: o que muda na renda fixa, o que "o mercado" esperava, o que diz a ata. Fica de fora o outro lado do mesmo número: o juro alto encarece a prestação de quem já está endividado e trava o investimento que gera emprego. O próprio comunicado do Banco Central falou em desaceleração da atividade. Exercício: procure, na notícia do Copom, alguma frase sobre quem tomou crédito em 2026. Depois compare com a quantidade de frases sobre quem aplica.</p>
+                    <p class="case-sources">Para ler: <a target="_blank" rel="noopener noreferrer" href="https://agenciagov.ebc.com.br/noticias/202612/pib-avanca-1-9-no-acumulado-do-ano-ate-setembro">o PIB do terceiro trimestre, Agência Gov com dados do IBGE, 02/12/2026</a> · <a target="_blank" rel="noopener noreferrer" href="https://opovo.com.br/noticias/economia/2026/12/09/copom-mantem-selic-em-1375-pela-segunda-vez-consecutiva.html">O Povo, 09/12/2026, sobre a decisão do Copom</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.bcb.gov.br/content/copom/atascopom/Copom283-not20261209283.pdf">a ata da 283ª reunião do Copom, Banco Central</a>.</p>
+                </article>
+
+                <article class="caso achado noticia" id="ipca-tomate">
+                    <div class="case-meta"><span class="tipo tipo-noticia">Notícia</span> Inflação · Brasil</div>
+                    <h3>A inflação do tomate</h3>
+                    <p><strong>O que é.</strong> Em 11 de dezembro de 2026, o IBGE divulgou o IPCA de novembro: alta de 0,36%, depois de 0,14% em outubro. Em 12 meses, a inflação chegou a 4,82%, acima do teto de 4,5% da meta. O grupo alimentação e bebidas subiu 1,70% no mês, e o tomate foi o item que mais pesou: alta de 43,36% em novembro e de 172,04% no acumulado de 2026.</p>
+                    <p><strong>Por que importa.</strong> O índice geral esconde quem sente mais. Comida pesa muito mais no orçamento de quem ganha pouco do que no de quem ganha muito, e por isso a mesma inflação "dentro do esperado" é, para uma família pobre, uma inflação maior. Traduzir o número é dizer isso: quanto ficou mais caro o prato feito, e para quem. Vale também lembrar que o IPCA mede famílias com renda de 1 a 40 salários mínimos, e que o INPC, focado nas famílias de renda menor, existe e quase nunca vira manchete.</p>
+                    <p class="case-sources">Para ler: <a target="_blank" rel="noopener noreferrer" href="https://iclnoticias.com.br/economia/inflacao-oficial-fica-em-0-36-em">reportagem da Agência Brasil reproduzida pelo ICL, 11/12/2026</a> · <a target="_blank" rel="noopener noreferrer" href="https://ftp.ibge.gov.br/Precos_Indices_de_Precos_ao_Consumidor/IPCA/Fasciculo_Indicadores_IBGE/ipca-inpc_202611caderno.pdf">o caderno do IBGE com IPCA e INPC de novembro de 2026</a>.</p>
+                </article>
+
+                <article class="caso achado noticia" id="ajuste-fiscal">
+                    <div class="case-meta"><span class="tipo tipo-noticia">Notícia</span> Contas públicas · Brasil</div>
+                    <h3>Quem paga o ajuste</h3>
+                    <p><strong>O que é.</strong> A segunda etapa do ajuste fiscal do governo passou por duas votações em dezembro de 2026. Em 10 de dezembro, o Senado aprovou a PEC 26/2026 (68 a 7 no primeiro turno, 66 a 8 no segundo), que limita a 1,8% ao ano o crescimento real das despesas quando o gatilho da dívida for acionado. As mudanças dos senadores reduziram a economia anual estimada de R$ 78,4 bilhões para R$ 66,9 bilhões; o corte nas emendas parlamentares, por exemplo, caiu de 30% para 10%. Um trecho que mexia na regra da escala 5x2 foi retirado do texto. Em 11 de dezembro, a Câmara concluiu o PL 6.155/2026, que foi à sanção: a contribuição sobre o lucro dos bancos sobe de 20% para 25%, as grandes plataformas digitais passam a pagar 5% sobre a receita (Cide-Digital) e as LCI, LCA, CRI e CRA emitidas a partir de 2027 terão 5% de Imposto de Renda. Na Câmara, o relator tirou do projeto a cobrança de IR mínimo de 10% para produtores rurais com renda acima de R$ 600 mil por ano.</p>
+                    <p><strong>Por que importa.</strong> A palavra mais repetida na cobertura foi "desidratação": o pacote perdeu bilhões. Mas desidratação de quê, e a favor de quem? As emendas dos próprios parlamentares foram poupadas, o IR mínimo para grandes produtores rurais caiu, e os títulos que favorecem o investidor pessoa física só pagam imposto daqui para a frente. E um trecho sobre a jornada de trabalho entrou e saiu de uma PEC fiscal, assunto que pouco tem a ver com contas públicas: ler o texto inteiro, e não só o resumo oficial, é parte da apuração. Pergunta para a reportagem: em cada mudança, quem deixou de pagar, e quem pagaria no lugar?</p>
+                    <p class="case-sources">Para ler: <a target="_blank" rel="noopener noreferrer" href="https://viva.com.br/dinheiro/senado-aprova-pec-do-ajuste-fiscal-e-envia-texto-a-camara-apos-mudancas.html">Broadcast, 10/12/2026, sobre a PEC no Senado</a> · <a target="_blank" rel="noopener noreferrer" href="https://sbtnews.sbt.com.br/noticia/politica/governo-vai-retirar-trecho-sobre-escala-6x1-da-pec-do-ajuste-fiscal">SBT News, sobre a retirada do trecho da escala</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.correiodamanha.com.br/economia/2026/12/342836-camara-conclui-votacao-de-projeto-que-taxa-big-techs-e-eleva-imposto-sobre-bancos.html">Correio da Manhã, 11/12/2026, sobre o PL 6.155</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.opovo.com.br/noticias/politica/2026/12/10/camara-aprova-projeto-de-pacote-fiscal-do-governo.html">O Povo, 10/12/2026, sobre o IR mínimo retirado</a>.</p>
+                </article>
+
+                <article class="caso achado noticia" id="trabuco">
+                    <div class="case-meta"><span class="tipo tipo-noticia">Notícia</span> Política econômica · Brasil</div>
+                    <h3>Um banqueiro na Fazenda</h3>
+                    <p><strong>O que é.</strong> Em 26 de novembro de 2026, o Palácio do Planalto confirmou em nota que Luiz Carlos Trabuco Cappi, de 75 anos, presidente do conselho de administração do Bradesco, aceitou o convite para comandar o Ministério da Fazenda a partir de 2027. Foi o primeiro ministro anunciado para o novo mandato. Trabuco presidiu o banco de 2009 a 2018. A escolha dividiu a política: houve quem visse um sinal de ajuste mais duro e quem elogiasse a experiência do executivo.</p>
+                    <p><strong>Por que importa.</strong> Parte da cobertura tratou a escolha pelo efeito que ela teria sobre a tensão do mercado financeiro, o que repete o vício de medir uma decisão de governo pelo humor de um só grupo. Há perguntas que o jornalismo econômico pode fazer sem tomar partido: que regras de quarentena e de conflito de interesses valem para quem sai da direção de um banco para a Fazenda? Que posições o futuro ministro defendeu em público sobre juros, crédito e tributação de bancos? E quais veículos que cobrem a escolha têm o futuro ministro como colunista ou anunciante? Transparência sobre a relação entre fonte e veículo é parte da notícia.</p>
+                    <p class="case-sources">Para ler: <a target="_blank" rel="noopener noreferrer" href="https://m.imirante.com/noticias/brasil/2026/11/26/ipolitica-luiz-carlos-trabuco-confirmado-como-ministro-fazenda">Agência Brasil, 26/11/2026, reproduzida pelo Imirante</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.congressoemfoco.com.br/noticia/131946/parlamentares-e-autoridades-reagem-a-escolha-de-trabuco-para-a-fazenda">Congresso em Foco, 27/11/2026, sobre as reações</a>.</p>
+                </article>
+
+                <article class="caso achado noticia" id="master-um-ano">
+                    <div class="case-meta"><span class="tipo tipo-noticia">Notícia</span> Sistema financeiro · Brasil</div>
+                    <h3>Master, um ano depois: o investidor e o pagador de boleto</h3>
+                    <p><strong>O que é.</strong> Em novembro de 2026 fez um ano que o Banco Central decretou a liquidação extrajudicial do Banco Master, em 18 de novembro de 2025. O rombo ligado à instituição de Daniel Vorcaro chegou a R$ 76 bilhões, e das 21 liquidações decretadas pelo Banco Central em 2026, 11 envolveram instituições ligadas a ele ou ao seu círculo, como o Will Bank e o Banco Pleno. Em 15 de dezembro de 2026, nova fase da operação da Polícia Federal teve como alvo o ex-governador do Distrito Federal Ibaneis Rocha, pela tentativa de compra do Master pelo BRB, banco público do DF; a defesa dele nega responsabilidade.</p>
+                    <p><strong>Por que importa.</strong> Em janeiro de 2026, a ombudsman da Folha, Alexandra Moraes, apontou a assimetria que dá título à coluna "Entre investidores e pagadores de boleto": a cobertura multiplicou explicações sobre o ressarcimento de quem tinha CDB do Master pelo Fundo Garantidor de Créditos e deixou em segundo plano os clientes de baixa renda do Will Bank, cujo dinheiro da conta de pagamento não é coberto pelo FGC e depende do liquidante. A coluna também pediu tradução: dizer "mandou reservar dinheiro" em vez de "provisionamento". Um ano depois, vale refazer a pergunta: quem são os prejudicados de que a cobertura ainda fala pouco?</p>
+                    <p class="case-sources">Para ler: <a target="_blank" rel="noopener noreferrer" href="https://www.band.com.br/politica/um-ano-depois-fraude-do-banco-master-deixou-prejuizo-de-r-76-bilhoes">Band, novembro de 2026, sobre o balanço de um ano</a> · Alexandra Moraes, "Entre investidores e pagadores de boleto", Folha de S.Paulo, 25/01/2026, p. A10 · Folha de S.Paulo, 16/12/2026, capa, sobre a operação (edições impressas).</p>
+                </article>
+
+                <article class="caso achado teoria" id="dono-do-noticiario">
+                    <div class="case-meta"><span class="tipo tipo-teoria">Teoria</span> Economia política do jornalismo · artigo de 2025</div>
+                    <h3>Quem é dono do noticiário econômico</h3>
+                    <p><strong>O que é.</strong> No artigo publicado na Revista Eptic (v. 27, n. 1, janeiro a abril de 2025), Larissa Morais e André Cavallo mostram que instituições financeiras passaram a controlar seis dos dez maiores sites brasileiros de notícias econômicas: InfoMoney (XP), Exame (BTG Pactual), Money Times e Seu Dinheiro (do grupo Empiricus, que pertence ao BTG), InvestNews (Nubank) e Inteligência Financeira (Itaú). Para os autores, o conteúdo desses sites é moldado pela lógica financeira e funciona como marketing de conteúdo para atrair clientes aos produtos dos donos.</p>
+                    <p><strong>Por que importa.</strong> É a atualização direta de Paula Puliti: a financeirização já não está só na pauta, está na propriedade. O teste é imediato. Ao pesquisar esta leva, boa parte dos resultados de busca sobre Selic, inflação e ajuste fiscal vinha justamente desses sites. Antes de usar uma notícia econômica como fonte, pergunte quem é o dono do site e que produto ele vende a você no fim da página.</p>
+                    <p class="case-sources">Para ler: <a target="_blank" rel="noopener noreferrer" href="https://periodicos.ufs.br/eptic/article/download/21791/16964">o artigo na Revista Eptic</a> (acesso aberto, em português).</p>
+                </article>
+
+                <article class="caso achado teoria" id="pacote-sem-contraponto">
+                    <div class="case-meta"><span class="tipo tipo-teoria">Teoria</span> Cobertura fiscal · trabalho de 2025</div>
+                    <h3>O pacote fiscal sem contraponto</h3>
+                    <p><strong>O que é.</strong> Em "Jornalismo econômico e capital financeiro: dissecando a simbiose", apresentado no 48º Congresso Brasileiro de Ciências da Comunicação (Intercom, 2025), Patrícia Maurício e Larissa Morais analisam as capas e as reportagens de O Globo e do Valor Econômico sobre o pacote fiscal anunciado por Fernando Haddad, de 28 de novembro a 4 de dezembro de 2024. As fontes eram quase todas do mercado financeiro ou de instituições alinhadas a ele, as medidas de redistribuição de renda foram enquadradas como problema e a reação do mercado ganhou mais espaço que o próprio pacote. As vozes discordantes ficaram em algumas colunas e num estudo da USP citado pelo Valor.</p>
+                    <p><strong>Por que importa.</strong> O estudo é de 2024, mas serve de régua para dezembro de 2026, quando o país discutiu outro pacote fiscal. Repita o método com a cobertura atual: liste as fontes de cada reportagem, marque quem fala pelo mercado e quem fala por trabalhador, servidor ou beneficiário de política social, e compare o espaço dado à "reação" com o espaço dado ao conteúdo das medidas.</p>
+                    <p class="case-sources">Para ler: <a target="_blank" rel="noopener noreferrer" href="https://sistemas.intercom.org.br/pdf/submissao/nacional/23/0704202517320868683a48961ea.pdf">o trabalho nos anais do Intercom</a> (acesso aberto, em português).</p>
+                </article>
+
+                <article class="caso achado teoria" id="ler-economia">
+                    <div class="case-meta"><span class="tipo tipo-teoria">Teoria</span> Método de análise · livro de 2023</div>
+                    <h3>Como ler notícia econômica</h3>
+                    <p><strong>O que é.</strong> How to Read Economic News: A Critical Approach to Economic Journalism (Routledge, 2023), de Henry Silke, Fergal Quinn e Maria Rieder, é um manual crítico para estudantes. Parte da crise financeira de 2008, quando o jornalismo econômico foi chamado de "cão que não latiu", e ensina a ler os vieses que vêm de crenças dominantes. Entre os conceitos estão o noticiário financeirizado, a "amnésia" da mídia e o "definidor primário": a primeira fonte, que dá o ângulo da matéria. Um dos capítulos aplica a análise de fontes à garantia irlandesa das dívidas dos bancos privados, em 2008.</p>
+                    <p><strong>Por que importa.</strong> O livro dá o método que o roteiro de leitura desta página resume em seis perguntas. A análise de fontes é simples e poderosa: contar quem fala, identificar quem é apresentado como especialista "independente" sem que se diga que interesse tem, e ver quem definiu o enquadramento. Dá para aplicar em qualquer achado desta leva.</p>
+                    <p class="case-sources">Para ler: <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.4324/9781003154747">o livro na Routledge</a> (em inglês).</p>
+                </article>
+
+                <article class="caso achado teoria" id="uma-fonte-so">
+                    <div class="case-meta"><span class="tipo tipo-teoria">Teoria</span> Fontes · capítulo de 2026 e artigo de 2024</div>
+                    <h3>Uma fonte só, quase sempre oficial</h3>
+                    <p><strong>O que é.</strong> No capítulo "Financial and business journalism and news sources" (Routledge, setembro de 2026), Fisal Alaqil e Jairo Lugo-Ocando analisam 1.321 reportagens de economia e negócios de jornais do Oriente Médio e do Norte da África e entrevistam jornalistas: mais de três quintos das matérias citavam autoridades do governo, e quase quatro quintos dependiam de uma única fonte. Os autores lembram que o padrão se repete no jornalismo financeiro do Ocidente, por falta de tempo e de especialização. Outro estudo, de Guosong Xu, no Journal of Accounting Research (2024), mostra que jornalistas financeiros com laços pessoais com executivos (mesma escola, trabalho anterior, redes sociais) escrevem com menos palavras negativas sobre as empresas desses executivos e mais tarde tendem a ir trabalhar no setor que cobriam.</p>
+                    <p><strong>Por que importa.</strong> Os dois estudos medem o que a aula diz em palavras: a dependência da fonte institucional e a proximidade com o poder econômico afetam o texto. Para o repórter, as saídas são práticas: nunca fechar matéria de economia com uma fonte só, procurar quem sofre o efeito da decisão e declarar ao leitor as relações que podem pesar.</p>
+                    <p class="case-sources">Para ler: <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.4324/9781003743118-3">o capítulo de Alaqil e Lugo-Ocando</a> · <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1111/1475-679x.12560">o artigo de Xu no Journal of Accounting Research</a> (ambos em inglês).</p>
+                </article>
+
+                <article class="caso achado teoria" id="jornalismo-negocio">
+                    <div class="case-meta"><span class="tipo tipo-teoria">Teoria</span> Modelo de negócio · artigo de 2026</div>
+                    <h3>O jornalismo também é negócio</h3>
+                    <p><strong>O que é.</strong> Em "Rethinking the Economic Foundations of Journalism in Contemporary Media Systems", publicado em setembro de 2026 na Revista de Comunicación, Robert G. Picard, da Universidade de Oxford, revê como a análise da economia do jornalismo mudou nos últimos 75 anos e como as bases econômicas que sustentavam as redações mudaram nos diferentes sistemas de mídia, com efeitos às vezes parecidos, às vezes opostos.</p>
+                    <p><strong>Por que importa.</strong> Fecha o ciclo das aulas sobre modelo de negócio (assinatura, membership, filantropia, apoio público e inteligência artificial). Quem cobre economia também precisa entender a economia do próprio jornal: de onde vem o dinheiro que paga a reportagem ajuda a explicar o que ela consegue ou não consegue dizer. É o ponto em que esta leva se junta ao achado sobre os donos dos sites econômicos.</p>
+                    <p class="case-sources">Para ler: <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.26441/rc25.2-2026-4678">o artigo na Revista de Comunicación</a> (em inglês, acesso aberto).</p>
+                </article>
+
+                <article class="caso achado acervo" id="esforco">
+                    <div class="case-meta"><span class="tipo tipo-acervo">Acervo</span> Hemeroteca da disciplina · fevereiro e março de 2026</div>
+                    <h3>"Particularmente esforçado"</h3>
+                    <p><strong>O que é.</strong> Em 22 de fevereiro de 2026, em plena discussão do fim da escala 6x1, a Folha publicou reportagem segundo a qual o brasileiro trabalha menos que a média mundial, a partir de um levantamento do economista Daniel Duque, do FGV Ibre, sobre uma base de horas trabalhadas em 160 países. A segunda frase do texto dizia que o trabalhador brasileiro não pode "ser considerado particularmente esforçado". Uma semana depois, em 1º de março de 2026, a coluna da ombudsman registrou a reação dos leitores ofendidos, e o próprio repórter, Rafael Cariello, admitiu que a frase era moralizante e pediu desculpas. A ombudsman apontou ainda que o jornal deixou num texto secundário o dado de que as brasileiras se aproximaram do padrão mundial de horas trabalhadas, e as histórias de quem gasta horas no transporte.</p>
+                    <p><strong>Por que importa.</strong> É o caso perfeito para a pergunta "quem paga a conta" ao contrário: quando o tema é jornada, quem vira culpado? Uma métrica técnica ("esforço" em relação ao esperado pela produtividade) virou juízo moral sobre milhões de trabalhadores, no momento em que o Congresso discutia reduzir a jornada. Lido junto com o primeiro achado desta leva, mostra que a cobertura do trabalho tem história, e que o ombudsman é uma fonte de crítica de mídia que o estudante deve acompanhar.</p>
+                    <p class="case-sources">Para ler: Rafael Cariello, "Brasileiro trabalha menos que a média, mostram rankings globais", Folha de S.Paulo, 22/02/2026, p. A13 e A14 · Alexandra Moraes, "Folha ofendeu leitores ao falar de trabalho", Folha de S.Paulo, 01/03/2026, p. A9 (edições impressas).</p>
+                </article>
+
+                <h3 class="subgrupo">Para ver em aula</h3>
+                <p>Vídeos da videoteca da disciplina que conversam com esta leva (os alunos encontram o acervo pelo Canvas):</p>
+                <ul class="videos">
+                    <li>"Por que juros reais no Brasil são os maiores do mundo, mesmo com corte na Selic" e "Como a taxa de juros Selic afeta seu bolso", para o achado sobre o Copom.</li>
+                    <li>"Entenda o arcabouço fiscal" e a série "O dinheiro é nosso", para o achado sobre o ajuste.</li>
+                    <li>"Jornalistas argentinos defendem que pessoas passem fome com arrocho fiscal", sobre o jornalista que fala pelo ajuste.</li>
+                    <li>Maria da Conceição Tavares sobre a função social do economista.</li>
+                    <li>"Grande demais para quebrar", sobre a crise de 2008 e o "cão que não latiu".</li>
+                </ul>
+            </section>
+
+            <aside class="leia-tambem" id="no-blog">
+                <div class="rotulo">No blog</div>
+                <h3>Textos do blog sobre jornalismo e economia</h3>
+                <p>Os textos do blog ligados ao tema ficam na tag <a target="_blank" rel="noopener noreferrer" href="https://professorarturaraujo.com/tag/jornalismo-economico/">Jornalismo Econômico</a> e na categoria <a target="_blank" rel="noopener noreferrer" href="https://professorarturaraujo.com/category/economia-e-jornalismo/">Economia e Jornalismo</a>.</p>
+                <p>Para ler junto com esta página: <a target="_blank" rel="noopener noreferrer" href="https://professorarturaraujo.com/2026/12/10/nao-existe-ipca-de-campinas/">Não existe IPCA de Campinas</a> · <a target="_blank" rel="noopener noreferrer" href="https://professorarturaraujo.com/2026/12/18/o-bilhao-que-ninguem-leva-sozinho/">O bilhão que ninguém leva sozinho</a> · <a target="_blank" rel="noopener noreferrer" href="https://professorarturaraujo.com/2026/12/13/o-mercado-que-cresceu-e-expulsou/">O mercado que cresceu e expulsou</a> · e dois textos de 2024: <a target="_blank" rel="noopener noreferrer" href="https://professorarturaraujo.com/2024/02/19/o-desafio-de-colocar-a-economia-verde-no-azul/">O desafio de colocar a economia verde no azul</a> · <a target="_blank" rel="noopener noreferrer" href="https://professorarturaraujo.com/2024/03/11/por-que-os-tokens-nao-fungiveis-devem-entrar-no-seu-radar/">Por que os Tokens Não Fungíveis devem entrar no seu radar?</a></p>
+            </aside>
+
+            <p class="fecho">Viu uma notícia de economia que só ouviu um lado, ou uma pesquisa que ajude a entender a cobertura? Escreva para o autor pelo <a target="_blank" rel="noopener noreferrer" href="https://professorarturaraujo.com">site</a>.</p>
+        </main>
+
+        <footer>
+            <p>Economia na lousa · Artur Araújo · <a target="_blank" rel="noopener noreferrer" href="https://araujofamilia.github.io/matematica-para-jornalistas/">Matemática para jornalistas</a> · <a target="_blank" rel="noopener noreferrer" href="https://araujofamilia.github.io/guia-fontes-digitais/guia-fontes-digitais.html">Guia de Fontes Digitais</a> · <a target="_blank" rel="noopener noreferrer" href="https://araujofamilia.github.io/jornalismo-em-audio/">Jornalismo em áudio</a></p>
+            <p class="aviso-ia">Site feito com apoio de IA, sob supervisão do professor Artur Araujo.</p>
+            <button class="back-to-top" id="back-to-top" aria-label="Voltar ao topo">↑</button>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('stat-rodadas').textContent = document.querySelectorAll('.rodada').length;
+        document.getElementById('stat-noticias').textContent = document.querySelectorAll('.achado.noticia').length;
+        document.getElementById('stat-teoria').textContent = document.querySelectorAll('.achado.teoria').length;
+        document.getElementById('stat-acervo').textContent = document.querySelectorAll('.achado.acervo').length;
+        const topo = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => { topo.classList.toggle('show', window.pageYOffset > 300); });
+        topo.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    </script>
+</body>
+</html>
