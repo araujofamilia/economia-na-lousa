@@ -1,6 +1,6 @@
 # Economia na lousa
 
-Jornalismo econômico com olhar crítico: quem fala, quem fica de fora e quem paga a conta. Notícias do período, leitura de como os jornais as contaram e pesquisa acadêmica para entender a cobertura, conferidas em fonte. Nova leva toda semana.
+Jornalismo econômico com olhar crítico: quem fala, quem fica de fora e quem paga a conta. Notícias do período, leitura de como os jornais as contaram e pesquisa acadêmica para entender a cobertura, conferidas em fonte. Nova leva toda semana, aos sábados.
 
 Página: https://araujofamilia.github.io/economia-na-lousa/
 
